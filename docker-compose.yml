@@ -1,0 +1,81 @@
+services:
+  # ---------------------------------------------------------------------------
+  # Data Pipeline Service
+  # Runs ingestion + silver/gold transformations
+  # Usage: docker compose run --rm pipeline
+  # ---------------------------------------------------------------------------
+  pipeline:
+    build:
+      context: .
+      dockerfile: Dockerfile
+    container_name: graphite-pipeline
+    env_file:
+      - .env
+    volumes:
+      - bronze_data:/app/bronze
+      - silver_data:/app/silver
+      - gold_data:/app/gold
+      - reports_data:/app/reports
+    command: >
+      sh -c "
+        echo '=== GRAPHITE ALPHA TERMINAL — DATA PIPELINE ===' &&
+        echo 'Step 1/4: Bronze ingestion...' &&
+        python src/run_ingestion.py &&
+        echo 'Step 2/4: Silver transformations...' &&
+        python src/transform_silver.py &&
+        echo 'Step 3/4: Gold KPIs...' &&
+        python src/gold_kpi.py &&
+        echo 'Step 4/4: Gold correlations & regimes...' &&
+        python src/gold_correlation.py &&
+        python src/gold_regime.py &&
+        echo '=== PIPELINE COMPLETE ==='
+      "
+    networks:
+      - graphite_net
+
+  # ---------------------------------------------------------------------------
+  # Dashboard Service
+  # Serves the Plotly Dash application
+  # Usage: docker compose up dashboard
+  # ---------------------------------------------------------------------------
+  dashboard:
+    build:
+      context: .
+      dockerfile: Dockerfile
+    container_name: graphite-dashboard
+    ports:
+      - "8050:8050"
+    env_file:
+      - .env
+    volumes:
+      - bronze_data:/app/bronze
+      - silver_data:/app/silver
+      - gold_data:/app/gold
+      - reports_data:/app/reports
+    depends_on:
+      pipeline:
+        condition: service_completed_successfully
+    command: python app.py
+    networks:
+      - graphite_net
+    restart: unless-stopped
+    healthcheck:
+      test: ["CMD", "curl", "-f", "http://localhost:8050/"]
+      interval: 30s
+      timeout: 10s
+      retries: 3
+      start_period: 40s
+
+volumes:
+  bronze_data:
+    driver: local
+  silver_data:
+    driver: local
+  gold_data:
+    driver: local
+  reports_data:
+    driver: local
+
+networks:
+  graphite_net:
+    driver: bridge

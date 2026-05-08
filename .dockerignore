@@ -1,0 +1,51 @@
+# Git
+.git
+.gitignore
+
+# Python
+__pycache__
+*.pyc
+*.pyo
+*.pyd
+.Python
+*.egg-info
+dist
+build
+
+# Virtual environments
+venv
+env
+.env
+.venv
+
+# IDE
+.vscode
+.idea
+*.swp
+*.swo
+
+# OS
+.DS_Store
+Thumbs.db
+
+# Data (will be generated inside container)
+# bronze/
+# silver/
+# gold/
+# reports/
+
+# Docker
+Dockerfile
+docker-compose.yml
+.dockerignore
+
+# Documentation (keep it light)
+# *.md
+
+# Jupyter
+.ipynb_checkpoints
+*.ipynb
+
+# Tests (if added later)
+tests/
+pytest.ini

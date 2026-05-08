@@ -1,0 +1,1016 @@
+/* ============================================================================
+   Graphite Alpha Terminal — Institutional Theme
+   Graphite Amber Bloomberg Edition — Pixel-Perfect v2.0
+   ============================================================================ */
+
+:root {
+    --bg: #0B0B0C;
+    --bg-secondary: #101012;
+    --panel: #121214;
+    --card: #18181B;
+    --card-hover: #1E1E22;
+    --border: #2A2A2F;
+    --border-hover: #3A3A40;
+    --text: #F5F2EA;
+    --text-secondary: #B0AAA0;
+    --text-muted: #6B6B72;
+    --amber: #F2B84B;
+    --amber-dim: rgba(242, 184, 75, 0.12);
+    --amber-glow: rgba(242, 184, 75, 0.06);
+    --positive: #73C991;
+    --positive-dim: rgba(115, 201, 145, 0.12);
+    --negative: #E06C75;
+    --negative-dim: rgba(224, 108, 117, 0.12);
+}
+
+/* ---------------------------------------------------------------------------
+   BASE & RESET
+   --------------------------------------------------------------------------- */
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+html {
+    scrollbar-width: thin;
+    scrollbar-color: var(--border) var(--bg);
+}
+
+body {
+    background-color: var(--bg);
+    color: var(--text);
+    font-family: 'IBM Plex Sans', 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+    font-size: 13px;
+    line-height: 1.35;
+    overflow-x: hidden;
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+}
+
+/* Custom Webkit Scrollbar */
+::-webkit-scrollbar {
+    width: 6px;
+    height: 6px;
+}
+::-webkit-scrollbar-track {
+    background: var(--bg);
+}
+::-webkit-scrollbar-thumb {
+    background: var(--border);
+    border-radius: 3px;
+}
+::-webkit-scrollbar-thumb:hover {
+    background: var(--border-hover);
+}
+
+/* ---------------------------------------------------------------------------
+   NAVIGATION BAR — Fixed Top, Bloomberg-Style
+   --------------------------------------------------------------------------- */
+
+.nav-filter-slot {
+    display: flex;
+    align-items: center;
+    margin-right: 10px;
+    color: black !important;
+}
+
+/* ============================================================================
+   REACT-SELECT / DASH DROPDOWN — Institutional Dark Theme Overrides
+   ============================================================================ */
+
+/* Closed control (input box) */
+.Select-control,
+.Select--single > .Select-control .Select-value,
+.Select--multi > .Select-control .Select-value {
+    background-color: var(--panel) !important;
+    border-color: var(--border) !important;
+    color: var(--text) !important;
+    box-shadow: none !important;
+}
+
+.Select-control:hover {
+    border-color: var(--amber) !important;
+}
+
+.Select.is-focused > .Select-control,
+.Select.is-open > .Select-control {
+    border-color: var(--amber) !important;
+    box-shadow: 0 0 0 1px var(--amber) !important;
+}
+
+/* Selected value label */
+.Select-value-label {
+    color: var(--text) !important;
+}
+
+/* Placeholder text */
+.Select-placeholder {
+    color: var(--text-secondary) !important;
+}
+
+/* Input text (search inside dropdown) */
+.Select-input input {
+    color: var(--text) !important;
+}
+
+/* Dropdown arrow */
+.Select-arrow-zone .Select-arrow {
+    border-top-color: var(--text-secondary) !important;
+}
+
+.Select.is-open > .Select-control .Select-arrow {
+    border-bottom-color: var(--text-secondary) !important;
+    border-top-color: transparent !important;
+}
+
+/* Open menu outer container */
+.Select-menu-outer {
+    background-color: var(--panel) !important;
+    border: 1px solid var(--border) !important;
+    box-shadow: 0 4px 12px rgba(0,0,0,0.5) !important;
+    z-index: 1001 !important;
+}
+
+/* Individual options */
+.Select-option {
+    color: var(--text) !important;
+    background-color: var(--panel) !important;
+}
+
+.Select-option.is-focused,
+.Select-option:hover {
+    background-color: var(--card-hover) !important;
+    color: var(--text) !important;
+}
+
+.Select-option.is-selected {
+    background-color: var(--card) !important;
+    color: var(--amber) !important;
+}
+
+.Select-option.is-selected.is-focused {
+    background-color: var(--card-hover) !important;
+}
+
+/* Virtualized select overrides (Dash sometimes uses these) */
+.VirtualizedSelectOption {
+    color: var(--text) !important;
+    background-color: var(--panel) !important;
+}
+
+.VirtualizedSelectFocusedOption {
+    background-color: var(--card-hover) !important;
+    color: var(--text) !important;
+}
+
+.VirtualizedSelectSelectedOption {
+    background-color: var(--card) !important;
+    color: var(--amber) !important;
+}
+
+/* Multi-select values (tags) */
+.Select--multi .Select-value {
+    background-color: var(--card) !important;
+    border: 1px solid var(--border) !important;
+    color: var(--text) !important;
+}
+
+.Select--multi .Select-value-icon {
+    color: var(--text-secondary) !important;
+    border-right: 1px solid var(--border) !important;
+}
+
+.Select--multi .Select-value-icon:hover {
+    background-color: var(--negative-dim) !important;
+    color: var(--negative) !important;
+}
+
+/* Nav filter slot z-index boost so menu floats above nav bar */
+.nav-filter-slot .Select-menu-outer {
+    z-index: 1002 !important;
+}
+.nav-bar {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    background-color: var(--panel);
+    border-bottom: 1px solid var(--border);
+    padding: 0 20px;
+    height: 44px;
+    position: fixed;
+    top: 0;
+    left: 0;
+    right: 0;
+    z-index: 1000;
+    box-shadow: 0 1px 0 rgba(0,0,0,0.3);
+}
+
+.nav-brand {
+    font-weight: 700;
+    font-size: 14px;
+    letter-spacing: 2px;
+    text-transform: uppercase;
+    font-family: 'IBM Plex Sans', sans-serif;
+    user-select: none;
+}
+
+.brand-graphite { color: var(--text-secondary); }
+.brand-alpha    { color: var(--amber); }
+
+.nav-tabs {
+    display: flex;
+    align-items: center;
+    height: 100%;
+}
+
+.nav-tab {
+    display: flex;
+    align-items: center;
+    height: 100%;
+    color: var(--text-secondary);
+    text-decoration: none;
+    padding: 0 14px;
+    font-size: 14px;
+    font-weight: 500;
+    letter-spacing: 0.6px;
+    text-transform: uppercase;
+    border-bottom: 2px solid transparent;
+    transition: all 0.12s ease;
+    font-family: 'IBM Plex Sans', sans-serif;
+}
+
+.nav-tab:hover {
+    color: var(--text);
+    background-color: var(--amber-glow);
+}
+
+.nav-tab.active {
+    color: var(--amber);
+    border-bottom-color: var(--amber);
+    background-color: var(--amber-glow);
+}
+
+.nav-meta {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    font-size: 10px;
+    font-family: 'IBM Plex Mono', monospace;
+    letter-spacing: 0.3px;
+}
+
+.meta-label    { color: var(--text-muted); }
+.meta-value    { color: var(--text-secondary); font-weight: 500; }
+.meta-separator{ color: var(--border); font-size: 9px; }
+
+.status-open   { color: var(--positive); font-weight: 600; }
+.status-closed { color: var(--negative); font-weight: 600; }
+.status-premkt { color: var(--amber); font-weight: 600; }
+
+/* ---------------------------------------------------------------------------
+   PAGE LAYOUT
+   --------------------------------------------------------------------------- */
+.page-content {
+    padding-top: 44px;
+    min-height: 100vh;
+    background-color: var(--bg);
+}
+
+.dashboard-container {
+    padding: 14px 18px;
+    max-width: 1920px;
+    margin: 0 auto;
+}
+
+/* ---------------------------------------------------------------------------
+   KPI STRIP — 6 Cards, Ultra-Dense
+   --------------------------------------------------------------------------- */
+.kpi-strip {
+    display: grid;
+    grid-template-columns: repeat(6, 1fr);
+    gap: 8px;
+    margin-bottom: 14px;
+}
+
+.kpi-card {
+    background-color: var(--card);
+    border: 1px solid var(--border);
+    border-radius: 2px;
+    padding: 6px 8px;
+    transition: border-color 0.15s ease, box-shadow 0.15s ease, background-color 0.15s ease;
+    display: flex;
+    flex-direction: column;
+    gap: 2px;
+    min-height: unset;
+    max-height: 120px;
+    position: relative;
+    overflow: visible;
+}
+
+.kpi-card::before {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: 0;
+    right: 0;
+    height: 1px;
+    background: transparent;
+    transition: background 0.15s ease;
+}
+
+.kpi-card:hover {
+    border-color: rgba(242, 184, 75, 0.35);
+    box-shadow: 0 0 16px rgba(242, 184, 75, 0.06), 0 2px 8px rgba(0,0,0,0.2);
+    background-color: var(--card-hover);
+}
+
+.kpi-card:hover::before {
+    background: linear-gradient(90deg, transparent, rgba(242, 184, 75, 0.4), transparent);
+}
+
+.kpi-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-start;
+    gap: 6px;
+    margin-bottom: 2px;
+}
+
+.kpi-title {
+    font-size: 14px;
+    color: var(--text-secondary);
+    text-transform: uppercase;
+    letter-spacing: 0.6px;
+    font-weight: 600;
+    line-height: 1.2;
+    font-family: 'IBM Plex Sans', sans-serif;
+}
+
+.kpi-signal {
+    font-size: 8px;
+    padding: 1px 5px;
+    border-radius: 2px;
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: 0.4px;
+    white-space: nowrap;
+    line-height: 1.4;
+    border: 1px solid currentColor;
+    background-color: transparent;
+}
+
+.kpi-value {
+    font-size: 38px;
+    font-weight: 700;
+    color: var(--text);
+    font-family: 'Inter', sans-serif;
+    line-height: 1.1;
+    letter-spacing: -0.3px;
+}
+
+.kpi-subtitle {
+    font-size: 9px;
+    color: var(--text-muted);
+    font-family: 'IBM Plex Sans', sans-serif;
+    letter-spacing: 0.3px;
+    line-height: 1.3;
+}
+
+.kpi-change {
+    font-size: 10px;
+    font-weight: 600;
+    font-family: 'IBM Plex Mono', monospace;
+    letter-spacing: 0.2px;
+}
+
+.kpi-change.positive { color: var(--positive); }
+.kpi-change.negative { color: var(--negative); }
+
+.kpi-sparkline-container {
+    margin-top: 4px;
+    height: 32px;
+    position: relative;
+}
+
+.kpi-cross-pills {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 3px;
+    margin-top: auto;
+    padding-top: 4px;
+}
+
+.kpi-pill {
+    font-size: 12px;
+    color: var(--text-muted);
+    background-color: var(--panel);
+    padding: 1px 4px;
+    border-radius: 2px;
+    border: 1px solid var(--border);
+    font-family: 'IBM Plex Mono', monospace;
+    letter-spacing: 0.2px;
+    line-height: 1.4;
+}
+
+/* ---------------------------------------------------------------------------
+   SECTIONS & CARDS
+   --------------------------------------------------------------------------- */
+.section {
+    background-color: var(--card);
+    border: 1px solid var(--border);
+    border-radius: 2px;
+    padding: 14px;
+    position: relative;
+    overflow: hidden;
+}
+
+.section-title {
+    font-size: 11px;
+    font-weight: 600;
+    color: var(--text);
+    text-transform: uppercase;
+    letter-spacing: 0.6px;
+    margin-bottom: 10px;
+    padding-bottom: 8px;
+    border-bottom: 1px solid var(--border);
+    font-family: 'IBM Plex Sans', sans-serif;
+    line-height: 1.3;
+}
+
+.section-subtitle {
+    font-size: 9px;
+    color: var(--text-muted);
+    font-family: 'IBM Plex Sans', sans-serif;
+    letter-spacing: 0.3px;
+    line-height: 1.4;
+    margin-top: -6px;
+    margin-bottom: 10px;
+}
+
+/* ---------------------------------------------------------------------------
+   GRID SYSTEM — Exact Proportions
+   --------------------------------------------------------------------------- */
+.row {
+    display: grid;
+    gap: 10px;
+    margin-bottom: 10px;
+}
+
+.row-1        { grid-template-columns: 1fr; }
+.row-2-60-40  { grid-template-columns: 1.52fr 1fr; }
+.row-2-40-60  { grid-template-columns: 1fr 1.52fr; }
+.row-3        { grid-template-columns: repeat(3, 1fr); }
+.row-2-50-50  { grid-template-columns: 1fr 1fr; }
+
+/* ---------------------------------------------------------------------------
+   INSTITUTIONAL TABLES
+   --------------------------------------------------------------------------- */
+.institutional-table {
+    width: 100%;
+    border-collapse: collapse;
+    font-size: 11px;
+}
+
+.institutional-table thead th {
+    text-align: left;
+    padding: 6px 10px;
+    color: var(--text-muted);
+    font-weight: 600;
+    text-transform: uppercase;
+    font-size: 8.5px;
+    letter-spacing: 0.6px;
+    border-bottom: 1px solid var(--border);
+    font-family: 'IBM Plex Sans', sans-serif;
+    white-space: nowrap;
+}
+
+.institutional-table tbody td {
+    padding: 5px 10px;
+    border-bottom: 1px solid var(--border);
+    color: var(--text);
+    font-family: 'IBM Plex Mono', monospace;
+    font-size: 11px;
+    line-height: 1.4;
+}
+
+.institutional-table tbody tr:last-child td {
+    border-bottom: none;
+}
+
+.institutional-table tbody tr:hover td {
+    background-color: var(--amber-glow);
+}
+
+/* ---------------------------------------------------------------------------
+   GAUGE & BADGE COMPONENTS
+   --------------------------------------------------------------------------- */
+.gauge-container {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    padding: 8px;
+}
+
+.gauge-value {
+    font-size: 24px;
+    font-weight: 700;
+    font-family: 'IBM Plex Mono', monospace;
+    color: var(--text);
+    line-height: 1;
+}
+
+.gauge-label {
+    font-size: 9px;
+    color: var(--text-muted);
+    text-transform: uppercase;
+    letter-spacing: 0.5px;
+    margin-top: 4px;
+}
+
+.badge {
+    display: inline-flex;
+    align-items: center;
+    padding: 2px 6px;
+    border-radius: 2px;
+    font-size: 9px;
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: 0.4px;
+    font-family: 'IBM Plex Sans', sans-serif;
+    line-height: 1.3;
+}
+
+.badge-positive { background-color: var(--positive-dim); color: var(--positive); border: 1px solid rgba(115, 201, 145, 0.3); }
+.badge-negative { background-color: var(--negative-dim); color: var(--negative); border: 1px solid rgba(224, 108, 117, 0.3); }
+.badge-amber    { background-color: var(--amber-dim); color: var(--amber); border: 1px solid rgba(242, 184, 75, 0.3); }
+.badge-neutral  { background-color: var(--panel); color: var(--text-secondary); border: 1px solid var(--border); }
+
+/* ---------------------------------------------------------------------------
+   FILTER BAR — Floating Institutional Controls
+   --------------------------------------------------------------------------- */
+.filter-bar {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    margin-bottom: 14px;
+    padding: 10px 14px;
+    background-color: var(--panel);
+    border: 1px solid var(--border);
+    border-radius: 2px;
+    flex-wrap: wrap;
+}
+
+.filter-group {
+    display: flex;
+    flex-direction: column;
+    gap: 2px;
+}
+
+.filter-label {
+    font-size: 8px;
+    color: var(--text-muted);
+    text-transform: uppercase;
+    letter-spacing: 0.5px;
+    font-weight: 600;
+    font-family: 'IBM Plex Sans', sans-serif;
+}
+
+.filter-select {
+    background-color: var(--card);
+    border: 1px solid var(--border);
+    color: var(--text);
+    padding: 5px 8px;
+    font-size: 11px;
+    border-radius: 2px;
+    font-family: 'IBM Plex Sans', sans-serif;
+    outline: none;
+    cursor: pointer;
+    min-width: 100px;
+    transition: border-color 0.12s ease;
+}
+
+.filter-select:hover,
+.filter-select:focus {
+    border-color: var(--amber);
+}
+
+/* ---------------------------------------------------------------------------
+   REGIME INDICATOR
+   --------------------------------------------------------------------------- */
+.regime-container {
+    display: flex;
+    flex-direction: column;
+    max-height: 100%;
+    overflow-y: auto;
+    padding: 0 4px;
+}
+
+.regime-container::-webkit-scrollbar {
+    width: 4px;
+}
+
+.regime-container::-webkit-scrollbar-track {
+    background: var(--panel);
+}
+
+.regime-container::-webkit-scrollbar-thumb {
+    background: var(--border);
+    border-radius: 2px;
+}
+
+.regime-container::-webkit-scrollbar-thumb:hover {
+    background: var(--amber);
+}
+
+.regime-list {
+    display: flex;
+    flex-direction: column;
+    gap: 4px;
+}
+
+.regime-item {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 6px 10px;
+    border-radius: 2px;
+    border: 1px solid var(--border);
+    background-color: var(--panel);
+    transition: all 0.12s ease;
+}
+
+.regime-item.active {
+    border-color: var(--amber);
+    background-color: var(--amber-dim);
+}
+
+.regime-item.active .regime-name {
+    color: var(--amber);
+    font-weight: 700;
+}
+
+.regime-name {
+    font-size: 10px;
+    font-weight: 600;
+    text-transform: uppercase;
+    letter-spacing: 0.4px;
+    font-family: 'IBM Plex Sans', sans-serif;
+}
+
+.regime-dot {
+    width: 6px;
+    height: 6px;
+    border-radius: 50%;
+    background-color: currentColor;
+}
+
+/* ---------------------------------------------------------------------------
+   PLOTLY THEME OVERRIDES — Pixel-Perfect
+   --------------------------------------------------------------------------- */
+.js-plotly-plot .plotly .main-svg {
+    background: transparent !important;
+}
+
+.js-plotly-plot .plotly .gtitle {
+    fill: var(--text) !important;
+    font-family: 'IBM Plex Sans', sans-serif !important;
+    font-size: 20px !important;
+    font-weight: 600 !important;
+    letter-spacing: 0.3px !important;
+}
+
+.js-plotly-plot .plotly .xtitle,
+.js-plotly-plot .plotly .ytitle {
+    fill: var(--text-muted) !important;
+    font-family: 'IBM Plex Sans', sans-serif !important;
+    font-size: 12px !important;
+    font-weight: 500 !important;
+}
+
+.js-plotly-plot .plotly .xtick text,
+.js-plotly-plot .plotly .ytick text {
+    fill: var(--text-muted) !important;
+    font-family: 'IBM Plex Sans', sans-serif !important;
+    font-size: 12px !important;
+    font-weight: 400 !important;
+}
+
+.js-plotly-plot .plotly .xgrid,
+.js-plotly-plot .plotly .ygrid {
+    stroke: var(--border) !important;
+    stroke-opacity: 0.4 !important;
+    stroke-width: 0.5px !important;
+}
+
+.js-plotly-plot .plotly .zeroline {
+    stroke: var(--border) !important;
+    stroke-opacity: 0.6 !important;
+    stroke-width: 0.5px !important;
+}
+
+.js-plotly-plot .plotly .hovertext {
+    font-family: 'Inter', sans-serif !important;
+    font-size: 13px !important;
+}
+
+.js-plotly-plot .plotly .hoverlayer .hover {
+    background-color: var(--card) !important;
+    border: 1px solid var(--border) !important;
+    border-radius: 2px !important;
+    box-shadow: 0 2px 8px rgba(0,0,0,0.3) !important;
+}
+
+.js-plotly-plot .plotly .legend .legendtext {
+    fill: var(--text-secondary) !important;
+    font-family: 'IBM Plex Sans', sans-serif !important;
+    font-size: 10px !important;
+}
+
+.js-plotly-plot .plotly .legend .traces {
+    stroke: none !important;
+}
+
+.js-plotly-plot .plotly .rangeselector {
+    font-family: 'IBM Plex Sans', sans-serif !important;
+    font-size: 9px !important;
+}
+
+.js-plotly-plot .plotly .rangeslider {
+    background-color: var(--panel) !important;
+    border-color: var(--border) !important;
+}
+
+/* Candlestick overrides */
+.js-plotly-plot .plotly .boxlayer s path {
+    stroke-width: 1px !important;
+}
+
+/* ---------------------------------------------------------------------------
+   HEATMAP SPECIFIC OVERRIDES
+   --------------------------------------------------------------------------- */
+.js-plotly-plot .plotly .heatmap .hm {
+    stroke: var(--bg) !important;
+    stroke-width: 1px !important;
+}
+
+/* ---------------------------------------------------------------------------
+   RESPONSIVE BREAKPOINTS
+   --------------------------------------------------------------------------- */
+@media (max-width: 1400px) {
+    .kpi-strip {
+        grid-template-columns: repeat(3, 1fr);
+    }
+    .kpi-strip-7 {
+        grid-template-columns: repeat(4, 1fr);
+    }
+}
+
+@media (max-width: 1200px) {
+    .kpi-strip {
+        grid-template-columns: repeat(3, 1fr);
+    }
+    .kpi-strip-7 {
+        grid-template-columns: repeat(3, 1fr);
+    }
+    .row-2-60-40,
+    .row-2-40-60,
+    .row-2-50-50 {
+        grid-template-columns: 1fr;
+    }
+    .row-3 {
+        grid-template-columns: 1fr;
+    }
+}
+
+@media (max-width: 768px) {
+    .kpi-strip {
+        grid-template-columns: repeat(2, 1fr);
+    }
+    .kpi-strip-7 {
+        grid-template-columns: repeat(2, 1fr);
+    }
+    .nav-tabs {
+        display: none;
+    }
+    .dashboard-container {
+        padding: 10px 12px;
+    }
+}
+
+/* ---------------------------------------------------------------------------
+   UTILITY CLASSES
+   --------------------------------------------------------------------------- */
+.text-positive { color: var(--positive) !important; }
+.text-negative { color: var(--negative) !important; }
+.text-amber    { color: var(--amber) !important; }
+.text-muted    { color: var(--text-muted) !important; }
+.text-secondary{ color: var(--text-secondary) !important; }
+
+.bg-panel      { background-color: var(--panel) !important; }
+.bg-card       { background-color: var(--card) !important; }
+
+.border-amber  { border-color: var(--amber) !important; }
+.border-positive{ border-color: var(--positive) !important; }
+.border-negative{ border-color: var(--negative) !important; }
+
+.font-mono     { font-family: 'IBM Plex Mono', monospace !important; }
+.font-sans     { font-family: 'IBM Plex Sans', sans-serif !important; }
+
+.text-xs       { font-size: 8px !important; }
+.text-sm       { font-size: 9px !important; }
+.text-base     { font-size: 11px !important; }
+.text-lg       { font-size: 13px !important; }
+.text-xl       { font-size: 16px !important; }
+.text-2xl      { font-size: 20px !important; }
+
+.tracking-wide { letter-spacing: 0.5px !important; }
+.tracking-wider{ letter-spacing: 0.8px !important; }
+
+.uppercase     { text-transform: uppercase !important; }
+.font-semibold { font-weight: 600 !important; }
+.font-bold     { font-weight: 700 !important; }
+
+/* ============================================================================
+   VIEWPORT-LOCKED LAYOUT — Institutional Single-Screen Command Center
+   Desktop ≥ 1200px: No page scroll. All analytics fit inside one viewport.
+   ============================================================================ */
+
+@media (min-width: 1200px) {
+    html, body {
+        height: 100vh;
+        overflow: hidden;
+    }
+
+    .terminal-root {
+        display: flex;
+        flex-direction: column;
+        height: 100vh;
+        overflow: hidden;
+    }
+
+    .nav-bar {
+        position: static;
+        flex: 0 0 44px;
+    }
+
+    .page-content {
+        flex: 1 1 0;
+        min-height: 0;
+        padding-top: 0;
+        overflow: hidden;
+    }
+
+    /* ------------------------------------------------------------------------
+       VIEWPORT DASHBOARD — Root container for each dashboard page
+       ------------------------------------------------------------------------ */
+    .viewport-dashboard {
+        height: 100%;
+        display: flex;
+        flex-direction: column;
+        gap: 6px;
+        padding: 6px 10px;
+        overflow: hidden;
+    }
+
+    /* ------------------------------------------------------------------------
+       COMPACT FILTER BAR
+       ------------------------------------------------------------------------ */
+    .filter-bar-compact {
+        display: flex;
+        align-items: center;
+        justify-content: flex-end;
+        gap: 8px;
+        padding: 4px 8px;
+        background-color: var(--panel);
+        border: 1px solid var(--border);
+        border-radius: 2px;
+        flex: 0 0 auto;
+    }
+
+/* ------------------------------------------------------------------------
+       KPI STRIP — Ultra-compact for viewport fit
+       ------------------------------------------------------------------------ */
+    .viewport-dashboard .kpi-strip {
+        display: grid;
+        grid-template-columns: repeat(6, 1fr);
+        gap: 6px;
+        margin-bottom: 0;
+        flex: 0 0 auto;
+    }
+
+    .viewport-dashboard .kpi-card {
+        min-height: unset;
+        max-height: 120px;
+        padding: 6px 8px;
+        gap: 2px;
+    }
+
+    .viewport-dashboard .kpi-card .kpi-title {
+        font-size: 9px;
+    }
+
+    .viewport-dashboard .kpi-card .kpi-value {
+        font-size: 17px;
+    }
+
+    .viewport-dashboard .kpi-card .kpi-change {
+        font-size: 9px;
+    }
+
+    /* Macro dashboard: 7 KPIs in one row, ultra-compact */
+    .viewport-dashboard .kpi-strip-7 {
+        display: grid !important;
+        grid-template-columns: repeat(7, minmax(0, 1fr)) !important;
+        gap: 4px !important;
+        margin-bottom: 0 !important;
+        flex: 0 0 auto !important;
+    }
+
+    .viewport-dashboard .kpi-strip-7 .kpi-card {
+        padding: 4px 5px !important;
+        gap: 1px !important;
+        min-width: 0 !important;
+        max-height: 120px !important;
+    }
+
+    .viewport-dashboard .kpi-strip-7 .kpi-card .kpi-title {
+        font-size: 11px !important;
+    }
+
+    .viewport-dashboard .kpi-strip-7 .kpi-card .kpi-value {
+        font-size: 24px !important;
+        font-weight: 700 !important;
+    }
+
+    .viewport-dashboard .kpi-strip-7 .kpi-card .kpi-change {
+        font-size: 10px !important;
+    }
+
+    .viewport-dashboard .kpi-strip-7 .kpi-card .kpi-signal {
+        font-size: 7px !important;
+        padding: 0px 3px !important;
+    }
+
+    .viewport-dashboard .kpi-strip-7 .kpi-card .kpi-pill {
+        font-size: 6px !important;
+        padding: 0px 2px !important;
+    }
+
+    /* ------------------------------------------------------------------------
+       DASHBOARD GRID — Proportional viewport filling
+       ------------------------------------------------------------------------ */
+    .dashboard-grid {
+        flex: 1 1 0;
+        min-height: 0;
+        display: grid;
+        grid-template-rows: 1.5fr 1fr 0.9fr 1fr;
+        gap: 6px;
+        overflow: hidden;
+    }
+
+    .grid-row {
+        display: grid;
+        gap: 6px;
+        min-height: 0;
+        overflow: hidden;
+    }
+
+    .grid-row > div {
+        background-color: var(--card);
+        border: 1px solid var(--border);
+        border-radius: 2px;
+        padding: 8px;
+        min-height: 0;
+        overflow: hidden;
+        display: flex;
+        flex-direction: column;
+    }
+
+    .cols-2-60-40 { grid-template-columns: 1.5fr 1fr; }
+    .cols-3        { grid-template-columns: repeat(3, 1fr); }
+    .cols-2-67-33  { grid-template-columns: 2fr 1fr; }
+
+    /* ------------------------------------------------------------------------
+       CHART / PANEL WRAPPERS
+       ------------------------------------------------------------------------ */
+    .chart-wrapper,
+    .panel-wrapper {
+        display: flex;
+        flex-direction: column;
+        min-height: 0;
+    }
+
+    .chart-fill {
+        flex: 1 1 0;
+        min-height: 0;
+        width: 100%;
+    }
+
+    /* Force Plotly to fill vertically */
+    .chart-fill .js-plotly-plot,
+    .chart-fill .plotly {
+        height: 100% !important;
+    }
+}

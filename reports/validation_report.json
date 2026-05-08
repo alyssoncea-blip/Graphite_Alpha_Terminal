@@ -1,0 +1,18 @@
+{
+  "errors": [],
+  "warnings": [],
+  "metrics": {
+    "bronze_files": 28,
+    "bronze_size_mb": 2.38,
+    "silver_files": 26,
+    "silver_size_mb": 6.81,
+    "gold_files": 3,
+    "gold_size_mb": 1.34,
+    "bronze_total_rows": 33216,
+    "silver_total_rows": 56285,
+    "kpi_count": 31,
+    "correlation_records": 637138,
+    "regime_records": 2852
+  },
+  "status": "PASS"
+}
