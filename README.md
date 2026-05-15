@@ -3,7 +3,11 @@
 **Institutional Financial Intelligence Platform**
 
 ![Dashboard Preview](./docs/screenshots/Executive.png)
-
+![Executive Dashboard](./docs/screenshots/Executive.png)
+![Equities Dashboard](./docs/screenshots/equities.png)
+![Macro Dashboard](./docs/screenshots/macro.png)
+![Commodities Dashboard](./docs/screenshots/commodities.png)
+![Crypto Dashboard](./docs/screenshots/crypto.png)
 ---
 
 ## Executive Summary
